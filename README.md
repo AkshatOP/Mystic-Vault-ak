@@ -49,42 +49,10 @@ Deploy the generated `build/` folder to GitHub Pages, Netlify, or Vercel.
 
 ## 🗄️ Supabase Database Setup
 
-### Step 1 — Create a project
-1. Go to [supabase.com](https://supabase.com) → New Project
-2. Give it a name → set a password → choose a region → Create
 
-### Step 2 — Create the `teams` table
-Go to **Table Editor** → **New Table** → name it `teams`
 
-Add these columns:
 
-| Column            | Type         | Notes              |
-|-------------------|--------------|--------------------|
-| `team_id`         | text         | Primary Key        |
-| `password`        | text         |                    |
-| `team_name`       | text         |                    |
-| `current_round`   | int4         | Default: `1`       |
-| `fragment1`       | text         |                    |
-| `fragment2`       | text         |                    |
-| `fragment3`       | text         |                    |
-| `elapsed_seconds` | int4         |                    |
-| `disqualified`    | bool         | Default: `false`   |
-| `finish_time`     | timestamptz  |                    |
-| `start_time`      | timestamptz  |                    |
-| `last_updated`    | timestamptz  |                    |
-| `maze_steps`      | int4         |                    |
-
-### Step 3 — Disable Row Level Security (RLS)
-> ⚠️ This is required or the game cannot read team data.
-
-Go to **Databases and Storage → Firestore → teams table** → disable RLS.
-
-Or run this in the **SQL Editor**:
-```sql
-ALTER TABLE teams DISABLE ROW LEVEL SECURITY;
-```
-
-### Step 4 — Add your teams
+### Add your teams
 In **Table Editor**, click **Insert Row** for each team:
 
 | team_id  | password  | team_name    |
@@ -104,8 +72,8 @@ The Admin Panel lets you fully customise the game before the event.
 
 ### How to access
 On the **Login screen**, enter:
-- **Team ID:** `ADMIN`
-- **Password:** `Admin`
+- **Team ID:** `admin id`
+- **Password:** `admin password`
 
 > To change the admin credentials, open `src/pages/LoginScreen.js` and edit:
 > ```js
@@ -169,7 +137,7 @@ Toggle sound with the **♪** button in the bottom-right corner.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 mystic-vault/
@@ -207,7 +175,7 @@ mystic-vault/
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology       | Usage                                      |
 |------------------|--------------------------------------------|
@@ -221,7 +189,7 @@ mystic-vault/
 
 ---
 
-## 🌐 Deploying for the Event
+## Deploying for the Event
 
 ### Option 1 — GitHub Pages (free)
 ```bash
