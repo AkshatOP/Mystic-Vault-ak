@@ -1,10 +1,10 @@
-# 🏛️ Mystic Vault
+# Mystic Vault
 
 A browser-based, team puzzle adventure game built with **React** for live college/school events and competitions. Teams race through encrypted ciphers, a dark maze, corrupted command sequences, and a final boss stage to unlock the vault — all against the clock.
 
 ---
 
-## 📸 Game Flow
+## Game Flow
 
 ```
 Intro Screen → Login → Cipher Gate → Dark Maze → Command Override → Boss Stage → Unlock Vault
@@ -12,7 +12,7 @@ Intro Screen → Login → Cipher Gate → Dark Maze → Command Override → Bo
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - [Node.js](https://nodejs.org) (v16 or higher)
@@ -66,7 +66,7 @@ To **disqualify a team** → set `disqualified` to `true`.
 
 ---
 
-## ⚙️ Admin Panel
+##  Admin Panel
 
 The Admin Panel lets you fully customise the game before the event.
 
@@ -88,7 +88,7 @@ On the **Login screen**, enter:
 
 ---
 
-## 🎮 Rounds Overview
+##  Rounds Overview
 
 ### Round 1 — Cipher Gate
 Teams solve text-based puzzles (Caesar ciphers, scrambled words, logic riddles). Each puzzle has a question, a hint, and an answer. All customisable via the Admin Panel.
@@ -109,7 +109,7 @@ Teams combine their 3 collected fragments in the format `WORD-CODE-WORD` and sub
 
 ---
 
-## 🎚️ Difficulty Settings
+##  Difficulty Settings
 
 | Setting | Cipher Puzzles | Maze Size | Visibility | Cmd Steps | Boss Symbols |
 |---------|---------------|-----------|------------|-----------|--------------|
@@ -119,7 +119,7 @@ Teams combine their 3 collected fragments in the format `WORD-CODE-WORD` and sub
 
 ---
 
-## 🔊 Sound Effects
+##  Sound Effects
 
 The game uses the Web Audio API to generate sounds — no audio files needed:
 - Click sounds on every interaction
@@ -216,7 +216,7 @@ vercel
 
 ---
 
-## ❓ Troubleshooting
+##  Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
