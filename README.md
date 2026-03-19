@@ -47,7 +47,7 @@ Deploy the generated `build/` folder to GitHub Pages, Netlify, or Vercel.
 
 ---
 
-## 🗄️ Supabase Database Setup
+## Supabase Database Setup
 
 
 
@@ -75,11 +75,6 @@ On the **Login screen**, enter:
 - **Team ID:** `admin id`
 - **Password:** `admin password`
 
-> To change the admin credentials, open `src/pages/LoginScreen.js` and edit:
-> ```js
-> const ADMIN_ID   = 'ADMIN';
-> const ADMIN_PASS = 'Admin';
-> ```
 
 ### What you can customise
 
