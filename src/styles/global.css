@@ -178,8 +178,116 @@ textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
 /* ── Maze ─────────────────────────────────────────── */
 .maze-wrap { position: relative; display: inline-block; }
 canvas { display: block; }
-#maze-canvas { border: 1px solid var(--gold-dim); box-shadow: 0 0 20px rgba(0,0,0,0.8); }
-#minimap      { position: absolute; top: 8px; right: 8px; border: 1px solid var(--gold-dim); background: rgba(5,5,15,0.85); }
+#maze-canvas {
+  border: 1px solid var(--gold-dim);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,0.12),
+    0 0 30px rgba(0,0,0,0.9),
+    0 0 60px rgba(10,20,60,0.5),
+    inset 0 0 40px rgba(0,0,0,0.6);
+  overflow: hidden;
+}
+#minimap {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 4px;
+  background: rgba(3,3,12,0.9);
+  box-shadow: 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* ── Maze screen entry ─────────────────────────────── */
+.maze-screen-entry .panel {
+  animation: mazeEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes mazeEnter {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+/* ── D-Pad mobile controls ─────────────────────────── */
+.maze-dpad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: 1rem;
+  user-select: none;
+}
+.dpad-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.dpad-btn {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(145deg, rgba(20,20,40,0.95), rgba(10,10,25,0.95));
+  border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold-dim);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.dpad-btn:active {
+  background: rgba(201,168,76,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: var(--glow-gold);
+  transform: scale(0.91);
+}
+.dpad-up    { border-radius: 6px 6px 0 0; }
+.dpad-down  { border-radius: 0 0 6px 6px; }
+.dpad-left  { border-radius: 6px 0 0 6px; }
+.dpad-right { border-radius: 0 6px 6px 0; }
+.dpad-center {
+  width: 48px; height: 48px;
+  background: rgba(5,5,15,0.9);
+  border: 1px solid rgba(201,168,76,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: rgba(201,168,76,0.25);
+}
+/* Hide D-pad on desktop, show on touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .maze-dpad { display: none; }
+}
+
+/* ── Maze celebrate overlay ────────────────────────── */
+.maze-celebrate {
+  margin-top: 1.2rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.maze-celebrate--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Vision bar ────────────────────────────────────── */
+.maze-vis-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #222;
+}
+.maze-vis-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s linear, background 1s;
+}
 
 /* ── Command Override ─────────────────────────────── */
 .cmds-pool {
